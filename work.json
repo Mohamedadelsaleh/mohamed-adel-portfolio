@@ -1,9 +1,17 @@
 {
-  "updated": "2026-12-07T12:21:08.025Z",
+  "updated": "2026-12-07T12:47:43.341Z",
   "projects": [
     {
-      "slug": "portfolio",
+      "slug": "evently",
       "order": 1,
+      "title": "Evently",
+      "tag": "Event platform, Next.js",
+      "url": "https://evently-platform-chi.vercel.app/",
+      "img": "https://mohamed-adel-portfolio-six.vercel.app/assets/work/evently.jpg"
+    },
+    {
+      "slug": "portfolio",
+      "order": 2,
       "title": "This portfolio",
       "tag": "Portfolio",
       "url": "https://mohamed-adel-portfolio-six.vercel.app/",
@@ -11,7 +19,7 @@
     },
     {
       "slug": "release",
-      "order": 2,
+      "order": 3,
       "title": "Release notes",
       "tag": "Product writing",
       "url": "https://mohamed-adel-release-notes.vercel.app/",
@@ -19,7 +27,7 @@
     },
     {
       "slug": "spec",
-      "order": 3,
+      "order": 4,
       "title": "How I build",
       "tag": "Spec sheet",
       "url": "https://mohamed-adel-spec.vercel.app/",
@@ -27,7 +35,7 @@
     },
     {
       "slug": "sidea",
-      "order": 4,
+      "order": 5,
       "title": "Side A Records",
       "tag": "Shop, seven screens",
       "url": "https://side-a-records.vercel.app/",
@@ -35,7 +43,7 @@
     },
     {
       "slug": "kestrel",
-      "order": 5,
+      "order": 6,
       "title": "Kestrel Freight Ops",
       "tag": "Dispatch console, seven screens",
       "url": "https://kestrel-freight-ops.vercel.app/",
