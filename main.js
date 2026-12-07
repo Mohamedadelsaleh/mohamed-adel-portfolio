@@ -1,5 +1,5 @@
 /* Progressive enhancement only. With this file missing or broken, every
-   section is still visible, every link works, and the sound stays off. */
+   section is still visible and every link works. */
 (function () {
   'use strict';
 
@@ -60,11 +60,17 @@
   }, { passive: true });
   progress();
 
-  /* ---------- ambient sound: off by default, fetched only on demand ---------- */
+  /* ---------- ambient sound: on as soon as the page can, off on request ---------- */
   var soundBtn = doc.getElementById('sound');
   if (soundBtn) {
     var audio = null;
     var on = false;
+    var starting = false;
+    var armed = false;
+    var fadeTimer = 0;
+    var attempt = 0;
+    var TARGET = 0.55;                 // sits under the page, never over it
+    var FADE = 1500;                   // it arrives while someone is reading
     var KEY = 'ma-ambient';
     var label = soundBtn.querySelector('.sound__label');
 
@@ -75,44 +81,110 @@
     };
     var remember = function (v) { try { sessionStorage.setItem(KEY, v); } catch (e) {} };
 
+    // The element is built the first time the page decides to play, so the file
+    // is never fetched before that and nothing waits on it.
+    var ensure = function () {
+      if (audio) return audio;
+      audio = new Audio();
+      audio.loop = true;
+      audio.preload = 'auto';
+      audio.src = 'assets/ambient-loop.mp3';
+      audio.volume = 0;
+      return audio;
+    };
+
+    var fadeIn = function () {
+      clearInterval(fadeTimer);
+      audio.volume = 0;
+      var t0 = Date.now();
+      fadeTimer = setInterval(function () {
+        var k = Math.min(1, (Date.now() - t0) / FADE);
+        audio.volume = TARGET * k;
+        if (k === 1) clearInterval(fadeTimer);
+      }, 50);
+    };
+
+    // Browsers only hand out playback after a gesture, so the first one anywhere
+    // on the page finishes what the autoplay attempt could not start.
+    var first = function (e) {
+      if (e && e.target && soundBtn.contains(e.target)) return;  // the button starts itself
+      start();
+    };
+    // Scrolling is not a user activation everywhere, so it gets one attempt a
+    // second rather than one per event; the press and key listeners are exact.
+    var lastNudge = 0;
+    var nudge = function (e) {
+      if (e && e.target && soundBtn.contains(e.target)) return;
+      var now = Date.now();
+      if (now - lastNudge < 1000) return;
+      lastNudge = now;
+      start();
+    };
+    var arm = function () {
+      if (armed) return;
+      armed = true;
+      window.addEventListener('pointerdown', first, { passive: true });
+      window.addEventListener('touchstart', first, { passive: true });
+      window.addEventListener('keydown', first);
+      window.addEventListener('wheel', nudge, { passive: true });
+      window.addEventListener('scroll', nudge, { passive: true });
+    };
+    var disarm = function () {
+      if (!armed) return;
+      armed = false;
+      window.removeEventListener('pointerdown', first);
+      window.removeEventListener('touchstart', first);
+      window.removeEventListener('keydown', first);
+      window.removeEventListener('wheel', first);
+      window.removeEventListener('scroll', first);
+    };
+
     var start = function () {
-      if (!audio) {
-        audio = new Audio();
-        audio.loop = true;
-        audio.volume = 0.55;      // sits under the page, never over it
-        audio.preload = 'auto';   // fetched on first press only
-        audio.src = 'assets/ambient-loop.mp3';   // nothing is fetched before this line runs
-      }
-      var p = audio.play();
-      if (p && p.then) {
-        p.then(function () { paint(true); remember('on'); })
-         .catch(function () { paint(false); remember('off'); });
-      } else {
+      if (on || starting) return;      // many gestures, one start
+      starting = true;
+      var mine = ++attempt;
+      var a = ensure();
+      var p = a.play();
+      var ok = function () {
+        if (mine !== attempt) return;
+        starting = false;
+        disarm();
+        fadeIn();
         paint(true);
-      }
+        remember('on');
+      };
+      var no = function () {
+        if (mine !== attempt) return;
+        starting = false;
+        clearInterval(fadeTimer);
+        a.volume = 0;
+        paint(false);                  // nothing is playing, so it says off
+        arm();                         // a real gesture will do it
+      };
+      if (p && p.then) { p.then(ok, no); } else { ok(); }
     };
 
     var stop = function () {
-      if (audio) { audio.pause(); audio.currentTime = 0; }
+      attempt++;
+      starting = false;
+      disarm();
+      clearInterval(fadeTimer);
+      if (audio) { audio.pause(); audio.currentTime = 0; audio.volume = 0; }
       paint(false);
       remember('off');
     };
 
     soundBtn.addEventListener('click', function () { if (on) { stop(); } else { start(); } });
 
-    // A returning visitor in the same session gets their choice back, but the
-    // browser still needs a gesture: resume on the first one, then forget it.
-    try {
-      if (sessionStorage.getItem(KEY) === 'on') {
-        var resume = function (e) {
-          if (e && e.target && soundBtn.contains(e.target)) return;
-          window.removeEventListener('pointerdown', resume);
-          window.removeEventListener('keydown', resume);
-          if (!on) start();
-        };
-        window.addEventListener('pointerdown', resume, { passive: true });
-        window.addEventListener('keydown', resume);
-      }
-    } catch (e) {}
+    // Try immediately, but only once the first paint is out of the way. A stored
+    // "off" wins: someone who turned it off is not fought on their next page.
+    var boot = function () {
+      var stored = null;
+      try { stored = sessionStorage.getItem(KEY); } catch (e) {}
+      if (stored === 'off') { paint(false); return; }
+      start();
+    };
+    if (doc.readyState === 'complete') setTimeout(boot, 0);
+    else raf(function () { setTimeout(boot, 0); });
   }
 })();
