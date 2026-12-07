@@ -12,6 +12,7 @@
 <meta property="og:image" content="assets/img/nexsphere.png">
 <link rel="preload" href="assets/fonts/inter-tight-normal-300_800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/work-strip.css">
 </head>
 <body id="top">
 
@@ -109,6 +110,13 @@
         </article>
       </div>
       <p class="work__hint hand">The short version of all this is on one page — <a class="work__hintlink" href="Mohamed-Adel-Senior-Frontend-Engineer-CV.pdf" type="application/pdf">open the CV (PDF)</a> <span aria-hidden="true">↓</span></p>
+    </div>
+  </section>
+
+  <!-- ============ more of the work ============ -->
+  <section class="block fresh" id="fresh">
+    <div class="wrap">
+      <div data-work-strip="portfolio" data-work-self="portfolio"></div>
     </div>
   </section>
 
@@ -238,5 +246,15 @@
 </div>
 
 <script src="main.js" defer></script>
+<script>
+window.WorkStripConfig = { portfolio: {
+  kicker: "the rest of the set, all live",
+  title: "MORE OF WHAT I SHIPPED",
+  sub: "Real pages, not mockups: each card opens the running site. Drag it, or switch to pages if you would rather not scroll.",
+  label: "More of my work"
+}};
+</script>
+<script src="assets/work-data.js"></script>
+<script src="assets/work-strip.js"></script>
 </body>
 </html>

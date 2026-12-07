@@ -522,3 +522,16 @@ ul,ol{margin:0;padding:0;list-style:none}
   .reveal,.reveal.is-below{opacity:1;transform:none}
   .hero__hand,.talk__title,.note-card,.sticky,.snap{transform:none}
 }
+
+/* ---- more of the work (shared component, portfolio styling) ---- */
+.block.fresh{padding:clamp(48px,7vw,88px) 0;background:var(--paper-3);border-top:1px solid var(--paper-2)}
+.block.fresh .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.fresh .ws{
+  --ws-ink:var(--ink); --ws-dim:var(--ink-soft); --ws-line:rgba(29,30,26,.18);
+  --ws-accent:var(--terra,#b4552f); --ws-bg-on:#f8f1e3; --ws-radius:10px; --ws-gap:22px;
+  --ws-font:'Inter Tight',system-ui,sans-serif;
+}
+.fresh .ws-kicker{font-family:'Caveat',cursive;font-size:20px;letter-spacing:0;text-transform:none;color:var(--terra,#b4552f)}
+.fresh .ws-title{font-family:'Inter Tight',system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;text-transform:none}
+.fresh .ws-mode.is-on{background:var(--ink);color:var(--paper-3)}
+.fresh .ws-shot{box-shadow:0 14px 30px -22px rgba(29,30,26,.7)}
