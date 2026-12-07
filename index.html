@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Adel — Senior Frontend Engineer</title>
+<meta name="description" content="Senior frontend engineer in Cairo. React, Next.js and TypeScript for UK and Canadian product teams. Four products built end to end.">
+<meta name="theme-color" content="#c2d8e1">
+<meta property="og:title" content="Mohamed Adel — Senior Frontend Engineer">
+<meta property="og:description" content="React, Next.js and TypeScript for UK and Canadian product teams, from Cairo. Four products built end to end.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/nexsphere.png">
+<link rel="preload" href="assets/fonts/inter-tight-normal-300_800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+<header class="nav">
+  <a class="nav__mark" href="#top" aria-label="Mohamed Adel, back to top">MA</a>
+  <nav class="nav__links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#journey">Journey</a>
+    <a href="#talk">Talk</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ cover: the meadow ============ -->
+  <section class="hero" aria-label="Introduction">
+    <img class="hero__scene" src="assets/scene-hero.svg" alt="" width="1440" height="900">
+    <div class="hero__foot">
+      <a class="scroll" href="#work"><span class="scroll__line" aria-hidden="true"></span>See the work</a>
+      <a class="cv-pill" href="Mohamed-Adel-Senior-Frontend-Engineer-CV.pdf" type="application/pdf">CV <span class="cv-pill__tag">PDF ↓</span></a>
+    </div>
+    <div class="hero__inner">
+      <p class="kicker"><span class="kicker__dot" aria-hidden="true"></span>Senior frontend engineer · Cairo</p>
+      <h1 class="hero__name">Mohamed<br>Adel</h1>
+      <p class="hero__hand hand">I build interfaces that ship, and hold.</p>
+    </div>
+  </section>
+
+  <!-- ============ all work ============ -->
+  <section class="block block--green" id="work">
+    <div class="wrap">
+      <p class="eyebrow hand">page one — the work</p>
+      <h2 class="block__title">SELECTED<br>WORK</h2>
+      <p class="block__sub">Four things I built end to end. Every screenshot is the live app, opened and clicked through on 7 Dec 2026.</p>
+
+      <div class="work-grid">
+
+        <article class="card">
+          <span class="tape" aria-hidden="true"></span>
+          <a class="card__shot" href="https://nexsphare-admin-dashboard.vercel.app/" target="_blank" rel="noopener">
+            <img src="assets/img/nexsphere.png" alt="NexSphere dashboard: revenue and lead cards, a leads donut chart and a revenue chart" width="1280" height="720" loading="lazy" decoding="async">
+          </a>
+          <div class="card__body">
+            <p class="card__no">01</p>
+            <h3>NexSphere Admin Dashboard</h3>
+            <p>Sales, leads and revenue on one screen: charts, totals and per-metric drill-downs. Dense data without the page feeling slow, because the query layer caches and refetches and every panel is a reusable component.</p>
+            <ul class="chips"><li>React</li><li>Recharts</li><li>React Query</li><li>Material UI</li></ul>
+            <a class="card__link" href="https://nexsphare-admin-dashboard.vercel.app/" target="_blank" rel="noopener">Open the live app <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tape" aria-hidden="true"></span>
+          <a class="card__shot" href="https://ai-t-shirt-app.vercel.app/" target="_blank" rel="noopener">
+            <img src="assets/img/aitshirt.png" alt="AI T-Shirt app landing page with the words LET'S DO IT beside a red t-shirt" width="1280" height="720" loading="lazy" decoding="async">
+          </a>
+          <div class="card__body">
+            <p class="card__no">02</p>
+            <h3>AI T-Shirt App</h3>
+            <p>Colour and customise a t-shirt in 3D, generate a design with AI, then order it. The hard part was state: one 3D scene, a generated texture and a cart that all have to agree on the same design.</p>
+            <ul class="chips"><li>React</li><li>Three.js</li><li>React Three Fiber</li><li>DALL·E</li><li>Framer Motion</li></ul>
+            <a class="card__link" href="https://ai-t-shirt-app.vercel.app/" target="_blank" rel="noopener">Open the live app <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tape" aria-hidden="true"></span>
+          <a class="card__shot" href="https://gym-app-eosin.vercel.app/" target="_blank" rel="noopener">
+            <img src="assets/img/fitclub.png" alt="FitClub gym landing page: dark hero with a member photo, statistics and a join button" width="1280" height="720" loading="lazy" decoding="async">
+          </a>
+          <div class="card__body">
+            <p class="card__no">03</p>
+            <h3>FitClub</h3>
+            <p>Programs, plans and testimonials, with a sign-up form that mails the club directly. Built for a phone first: the hero, the numbers and the sign-up land in one thumb-length scroll.</p>
+            <ul class="chips"><li>React</li><li>Framer Motion</li><li>EmailJS</li></ul>
+            <a class="card__link" href="https://gym-app-eosin.vercel.app/" target="_blank" rel="noopener">Open the live app <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="card card--text">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="card__shot card__shot--off">
+            <img src="assets/doodle-terminal.svg" alt="" width="72" height="72" loading="lazy">
+            <span class="card__shotnote hand">demo offline while I redeploy it</span>
+          </div>
+          <div class="card__body">
+            <p class="card__no">04</p>
+            <h3>Evently</h3>
+            <p>Events with accounts, paid tickets and image uploads. A full-stack exercise in the parts that usually get skipped: authentication, payments and file uploads, with schema validation at every boundary.</p>
+            <ul class="chips"><li>Next.js</li><li>Clerk</li><li>Stripe</li><li>React Hook Form</li><li>Zod</li><li>UploadThing</li></ul>
+          </div>
+        </article>
+      </div>
+      <p class="work__hint hand">The short version of all this is on one page — <a class="work__hintlink" href="Mohamed-Adel-Senior-Frontend-Engineer-CV.pdf" type="application/pdf">open the CV (PDF)</a> <span aria-hidden="true">↓</span></p>
+    </div>
+  </section>
+
+  <!-- ============ the notebook ============ -->
+  <section class="notebook" id="about">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--ink hand">page two — who is this guy</p>
+      <div class="spread">
+        <div class="spread__page spread__page--left">
+          <h2 class="hand spread__title">Who is Mohamed?</h2>
+          <p>A senior frontend engineer with eight years of shipping React in production, for UK and Canadian companies while based in Cairo. The work I am proudest of is the kind you can open, use, and not think about.</p>
+          <p>I own features end to end: the API contract, the state, the edge cases, the review. I have led a frontend for a twelve-person team, built the component library other teams build on, and taught React to twenty-plus students at ITI.</p>
+        </div>
+        <div class="spread__page spread__page--right">
+          <figure class="snap snap--a">
+            <img src="assets/doodle-terminal.svg" alt="" width="64" height="64" loading="lazy">
+            <figcaption class="hand">ships the whole slice</figcaption>
+          </figure>
+          <figure class="snap snap--b">
+            <img src="assets/doodle-laptop.svg" alt="" width="64" height="64" loading="lazy">
+            <figcaption class="hand">React · Next · TypeScript</figcaption>
+          </figure>
+          <figure class="snap snap--c">
+            <img src="assets/doodle-coffee.svg" alt="" width="64" height="64" loading="lazy">
+            <figcaption class="hand">GMT+2, remote from Cairo</figcaption>
+          </figure>
+          <figure class="snap snap--d">
+            <img src="assets/doodle-check.svg" alt="" width="56" height="56" loading="lazy">
+            <figcaption class="hand">four products, built end to end</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ the journey ============ -->
+  <section class="journey" id="journey">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--ink hand">page three — the journey</p>
+      <div class="note-card">
+        <span class="pin" aria-hidden="true"></span>
+        <h2 class="note-card__title">Where I have been</h2>
+        <ol class="timeline">
+          <li>
+            <p class="timeline__when">Jul 2025 — now</p>
+            <div>
+              <h3>Senior Front-End Engineer <span>Brentford FC · London</span></h3>
+              <p>Lead frontend for internal and fan-facing platforms: player-performance, injury and training dashboards for coaches and analysts, built with the data science and backend teams.</p>
+            </div>
+          </li>
+          <li>
+            <p class="timeline__when">Aug 2022 — Jul 2025</p>
+            <div>
+              <h3>Senior Software Engineer <span>Trufla Technology · Canada</span></h3>
+              <p>Promoted from Intermediate in March 2024. Built the React component library that lifted accessibility and maintainability by 40% and cut load times by 25%, and mentored the developers who kept using it.</p>
+            </div>
+          </li>
+          <li>
+            <p class="timeline__when">May 2023 — now</p>
+            <div>
+              <h3>External Front-End Instructor <span>ITI · Cairo</span></h3>
+              <p>Hands-on React training built on real frontend problems. 20+ students, 90% of whom landed internships or jobs after the program.</p>
+            </div>
+          </li>
+          <li>
+            <p class="timeline__when">2018 — 2021</p>
+            <div>
+              <h3>Front-End Engineer <span>TIEC · Egyptian Air Force</span></h3>
+              <p>Platforms for Egypt's innovation programs and the aviation department's internal tools, plus mentorship to startups in TIEC's incubation program.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ how i work ============ -->
+  <section class="block block--green how">
+    <div class="wrap">
+      <p class="eyebrow hand">page four — how I work</p>
+      <h2 class="block__title block__title--sm">WHAT IT IS LIKE<br>TO WORK WITH ME</h2>
+      <div class="stickies">
+        <article class="sticky sticky--a">
+          <h3>I own the whole slice</h3>
+          <p>From the API contract to the empty state. If the spec is missing, I write it. If an edge case is about to ship, I say so before it does.</p>
+        </article>
+        <article class="sticky sticky--b">
+          <h3>Performance and access are the work</h3>
+          <p>Not a cleanup ticket after launch. Keyboard paths, reduced motion and a phone on a slow connection are part of what done means.</p>
+        </article>
+        <article class="sticky sticky--c">
+          <h3>Reviews and mentoring</h3>
+          <p>I run code review at work and I teach React at ITI, so explaining a decision is a habit rather than a ceremony.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ let's talk ============ -->
+  <section class="block block--terra talk" id="talk">
+    <div class="wrap talk__inner">
+      <img class="talk__avatar" src="assets/avatar.svg" alt="" width="200" height="200">
+      <h2 class="talk__title">Let's talk</h2>
+      <p class="talk__sub">Looking for a senior frontend engineer in the Gulf, in Europe, or remote from Cairo. Available after 30 days' notice.</p>
+      <div class="talk__actions">
+        <a class="btn btn--solid" href="mailto:mohamed.adel.saleh77@gmail.com">Email me</a>
+        <a class="btn btn--cv" href="Mohamed-Adel-Senior-Frontend-Engineer-CV.pdf" type="application/pdf">Download CV <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="https://github.com/Mohamedadelsaleh" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/mohamed-adel-saleh/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <a class="talk__mail" href="mailto:mohamed.adel.saleh77@gmail.com">mohamed.adel.saleh77@gmail.com</a>
+      <img class="talk__scene" src="assets/scene-contact.svg" alt="" width="1440" height="640" loading="lazy">
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>Mohamed Adel &middot; 2026</p>
+</footer>
+
+<div class="sound">
+  <button id="sound" class="sound__btn" type="button" aria-pressed="false">
+    <span class="sound__disc" aria-hidden="true"></span>
+    <span class="sound__label">Sound off</span>
+  </button>
+</div>
+
+<script src="main.js" defer></script>
+</body>
+</html>
